@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ألعاب تعليمية للأطفال</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- القائمة الرئيسية -->
+  <div class="menu" id="menu">
+    <h1>ألعاب تعليمية ممتعة</h1>
+    <div class="game-buttons">
+      <button onclick="openLevelSelector('shapes')">الأشكال</button>
+      <button onclick="openLevelSelector('colors')">الألوان</button>
+      <button onclick="openLevelSelector('letters')">الحروف</button>
+      <button onclick="openLevelSelector('numbers')">الأرقام</button>
+    </div>
+  </div>
+
+  <!-- اختيار المستوى -->
+  <div class="level-selector" id="levelSelector" style="display:none;">
+    <h2 id="levelTitle">اختر مستوى الأشكال</h2>
+    <div class="levels" id="levels"></div>
+    <button class="back-btn" onclick="backToMenu()">رجوع</button>
+  </div>
+
+  <!-- اللعبة -->
+  <div class="game" id="game" style="display:none;">
+    <div class="header">
+      <h2 id="gameTitle">لعبة الأشكال</h2>
+      <div class="progress">
+        <span>المستوى: <span id="level">1</span></span>
+        <span>النقاط: <span id="score">0</span></span>
+        <span>الهدف: <span id="target">3</span></span>
+      </div>
+    </div>
+    
+    <div class="targets" id="targets"></div>
+    <div class="items" id="items"></div>
+    <button class="back-btn" onclick="backToMenu()">رجوع</button>
+  </div>
+
+  <!-- شاشة الفوز -->
+  <div class="win-screen" id="winScreen" style="display:none;">
+    <h2>مبروك!</h2>
+    <p id="winMessage">جمعت <span id="finalScore">3</span> نقطة في المستوى <span id="finalLevel">1</span></p>
+    <button onclick="nextLevel()">المستوى التالي</button>
+    <button onclick="backToMenu()">القائمة</button>
+  </div>
+
+  <div class="particles" id="particles"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
